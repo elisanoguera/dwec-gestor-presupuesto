@@ -1,5 +1,55 @@
 import * as GestionPresupuesto from "./gestionPresupuesto.js";
 
+
+function etiquetasDesdeTexto(texto) {
+    return texto
+        .split(",")
+        .map(etiqueta => etiqueta.trim())
+        .filter(etiqueta => etiqueta !== "");
+}
+
+function nuevoGastoWebFormulario() {
+    const plantilla = document
+        .getElementById("formulario-template")
+        .content
+        .cloneNode(true);
+
+    const formulario = plantilla.querySelector("form");
+    const botonActivador = document.getElementById("anyadirgasto-formulario");
+
+    formulario.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const descripcion = formulario.querySelector("#descripcion").value;
+        const valor = Number(formulario.querySelector("#valor").value);
+        const fecha = formulario.querySelector("#fecha").value;
+        const etiquetas = etiquetasDesdeTexto(
+            formulario.querySelector("#etiquetas").value
+        );
+
+        const gasto = new GestionPresupuesto.CrearGasto(
+            descripcion,
+            valor,
+            fecha,
+            ...etiquetas
+        );
+
+        GestionPresupuesto.anyadirGasto(gasto);
+        formulario.remove();
+        repintar();
+        botonActivador.removeAttribute("disabled");
+    });
+
+    botonActivador.setAttribute("disabled", "");
+
+    document
+        .getElementById("controlesprincipales")
+        .appendChild(plantilla);
+}
+document
+    .getElementById("anyadirgasto-formulario")
+    .addEventListener("click", nuevoGastoWebFormulario);
+
 function repintar() {
     mostrarDatoEnId(
         "presupuesto",
@@ -254,5 +304,6 @@ export {
     BorrarHandle,
     BorrarEtiquetasHandle,
     mostrarGastoWeb,
-    mostrarGastosAgrupadosWeb
+    mostrarGastosAgrupadosWeb,
+    nuevoGastoWebFormulario
 };
