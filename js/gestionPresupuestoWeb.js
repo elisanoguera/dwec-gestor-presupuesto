@@ -411,29 +411,7 @@ function transformarEtiquetasEnArray(etiquetasString) {
 
 
 // ============================================================
-// 8. MAIN: DATOS DE PRUEBA E INICIALIZACIÓN
-// ============================================================
-gestionPresupuesto.actualizarPresupuesto(1500);
-
-let datosDeGastos = [
-    ["Compra carne", 23.44, "2021-10-06", "casa", "comida"],
-    ["Compra fruta y verdura", 14.25, "2021-09-06", "supermercado", "comida"],
-    ["Bonobús", 18.60, "2020-05-26", "transporte"],
-    ["Gasolina", 60.42, "2021-10-08", "transporte", "gasolina"],
-    ["Seguro hogar", 206.45, "2021-09-26", "casa", "seguros"],
-    ["Seguro coche", 195.78, "2021-10-06", "transporte", "seguros"]
-];
-
-datosDeGastos.forEach((datosDeUnGasto) => {
-    let nuevoGasto = new gestionPresupuesto.CrearGasto(...datosDeUnGasto);
-    gestionPresupuesto.anyadirGasto(nuevoGasto);
-});
-
-repintar();
-
-
-// ============================================================
-// 9. EXPORTACIONES
+// 8. EXPORTACIONES
 // ============================================================
 export  {
     mostrarDatoEnId,

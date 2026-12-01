@@ -1,11 +1,14 @@
-//Datos de prueba para el desarrollo
+// ============================================================
+// IMPORTACIONES
+// ============================================================
 import * as gestionPresupuestoWeb from './gestionPresupuestoWeb.js';
 import * as gestionPresupuesto from './gestionPresupuesto.js';
 
 
+// ============================================================
+// MAIN: DATOS DE PRUEBA E INICIALIZACIÓN
+// ============================================================
 gestionPresupuesto.actualizarPresupuesto(1500);
-
-//Creación de gastos
 let datosDeGastos = [
     ["Compra carne", 23.44, "2021-10-06", "casa", "comida"],
     ["Compra fruta y verdura", 14.25, "2021-09-06", "supermercado", "comida"],
