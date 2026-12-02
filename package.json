@@ -19,7 +19,7 @@
     "type": "module",
     "devDependencies": {
         "chai": "^5.1.1",
-        "cypress": "^16.1.1",
+        "cypress": "^16.5.0",
         "mocha": "^11.4.0"
     },
     "dependencies": {
