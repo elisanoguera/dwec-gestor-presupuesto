@@ -10,7 +10,7 @@
             ],
             "internalConsoleOptions": "openOnSessionStart",
             "name": "01 - Fundamentos de JS I - Tests",
-            "program": "${workspaceFolder}/node_modules/mocha/bin/mocha.js",
+            "program": "${workspaceFolder}/node_modules/mocha/bin/mocha",
             "request": "launch",
             "skipFiles": [
                 "<node_internals>/**"
