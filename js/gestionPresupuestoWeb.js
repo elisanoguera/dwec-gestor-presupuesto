@@ -11,21 +11,25 @@ function mostrarGastoWeb(idElemento, gasto) {
   let divGasto = document.createElement('div');
   divGasto.className = 'gasto';
 
+  // Descripcion
   let descripcion = document.createElement('div');
   descripcion.className = 'gasto-descripcion';
   descripcion.textContent = gasto.descripcion;
   divGasto.append(descripcion);
 
+  // Fecha
   let fecha = document.createElement('div');
   fecha.className = 'gasto-fecha';
   fecha.textContent = new Date(gasto.fecha).toLocaleString();
   divGasto.append(fecha);
 
+  // Valor
   let valor = document.createElement('div');
   valor.className = 'gasto-valor';
   valor.textContent = gasto.valor;
   divGasto.append(valor);
 
+  // Etiquetas
   let etiquetas = document.createElement('div');
   etiquetas.className = 'gasto-etiquetas';
 
@@ -33,10 +37,46 @@ function mostrarGastoWeb(idElemento, gasto) {
     let span = document.createElement('span');
     span.className = 'gasto-etiquetas-etiqueta';
     span.textContent = etiqueta;
+
+    // Manejador borrar etiqueta
+    let borrarEtiquetasHandle = new BorrarEtiquetasHandle();
+    borrarEtiquetasHandle.gasto = gasto;
+    borrarEtiquetasHandle.etiqueta = etiqueta;
+
+    span.addEventListener('click', borrarEtiquetasHandle);
+
     etiquetas.append(span);
   }
 
   divGasto.append(etiquetas);
+
+  // Boton Editar
+  let botonEditar = document.createElement('button');
+  botonEditar.type = 'button';
+  botonEditar.className = 'gasto-editar';
+  botonEditar.textContent = 'Editar';
+
+  let editarHandle = new EditarHandle();
+  editarHandle.gasto = gasto;
+
+  botonEditar.addEventListener('click', editarHandle);
+
+  divGasto.append(botonEditar);
+
+  // Boton Borrar
+  let botonBorrar = document.createElement('button');
+  botonBorrar.type = 'button';
+  botonBorrar.className = 'gasto-borrar';
+  botonBorrar.textContent = 'Borrar';
+
+  let borrarHandle = new BorrarHandle();
+  borrarHandle.gasto = gasto;
+
+  botonBorrar.addEventListener('click', borrarHandle);
+
+  divGasto.append(botonBorrar);
+
+  // Añadir el gasto completo al contenedor
   contenedor.append(divGasto);
 }
 
@@ -153,13 +193,13 @@ function EditarHandle() {
 
     repintar();
   };
+}
 
-  function BorrarHandle() {
-    this.handleEvent = function () {
-      gestion.borrarGasto(this.gasto.id);
-      repintar();
-    };
-  }
+function BorrarHandle() {
+  this.handleEvent = function () {
+    gestion.borrarGasto(this.gasto.id);
+    repintar();
+  };
 }
 
 function BorrarEtiquetasHandle() {
