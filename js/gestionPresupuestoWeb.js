@@ -127,4 +127,32 @@ let botonAnyadirGasto = document.getElementById('anyadirgasto');
 
 botonAnyadirGasto.addEventListener('click', nuevoGastoWeb);
 
+function EditarHandle() {
+  this.handleEvent = function () {
+    let descripcion = prompt(
+      'Introduce la descripcion',
+      this.gasto.descripcion,
+    );
+
+    let valor = parseFloat(prompt('Introduce el valor', this.gasto.valor));
+
+    let fecha = prompt(
+      'Introduce la fecha (yyyy-mm-dd)',
+      new Date(this.gasto.fecha).toISOString().substring(0, 10),
+    );
+
+    let etiquetas = prompt(
+      'Introduce las etiquetas separadas por comas',
+      this.gasto.etiquetas.join(','),
+    ).split(',');
+
+    this.gasto.actualizarDescripcion(descripcion);
+    this.gasto.actualizarValor(valor);
+    this.gasto.actualizarFecha(fecha);
+    this.gasto.anyadirEtiquetas(...etiquetas);
+
+    repintar();
+  };
+}
+
 export { mostrarDatoEnId, mostrarGastoWeb, mostrarGastosAgrupadosWeb };
