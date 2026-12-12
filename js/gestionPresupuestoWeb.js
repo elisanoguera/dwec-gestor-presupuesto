@@ -121,8 +121,8 @@ function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo) {
 
 function repintar() {
   mostrarDatoEnId('presupuesto', gestion.mostrarPresupuesto());
-  mostrarDatoEnId('gastos-totales', gestion.calcularTotalGastos());
-  mostrarDatoEnId('balance-total', gestion.calcularBalance());
+  mostrarDatoEnId('gastos-totales', gestion.calcularTotalGastos().toFixed(2));
+  mostrarDatoEnId('balance-total', gestion.calcularBalance().toFixed(2));
 
   let contenedor = document.getElementById('listado-gastos-completo');
 

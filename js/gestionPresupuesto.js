@@ -6,8 +6,6 @@ let gastos = [];
 let idGasto = 0;
 
 function actualizarPresupuesto(valor) {
-  // TODO
-
   if (typeof valor === 'number' && valor >= 0) {
     presupuesto = valor;
     return presupuesto;
@@ -20,13 +18,10 @@ function actualizarPresupuesto(valor) {
 }
 
 function mostrarPresupuesto() {
-  // TODO
   return `Tu presupuesto actual es de ${presupuesto} €`;
 }
 
 function CrearGasto(descripcion, valor, fecha, ...etiquetas) {
-  // TODO
-
   this.descripcion = descripcion;
 
   if (typeof valor === 'number' && valor >= 0) {
