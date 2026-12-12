@@ -76,6 +76,16 @@ function mostrarGastoWeb(idElemento, gasto) {
 
   divGasto.append(botonBorrar);
 
+  let botonEditarFormulario = document.createElement('button');
+  botonEditarFormulario.type = 'button';
+  botonEditarFormulario.className = 'gasto-editar-formulario';
+  botonEditarFormulario.textContent = 'Editar (formulario)';
+
+  let editarHandleFormulario = new EditarHandleFormulario();
+
+  editarHandleFormulario.gasto = gasto;
+  botonEditarFormulario.addEventListener('click', editarHandleFormulario);
+
   // Añadir el gasto completo al contenedor
   contenedor.append(divGasto);
 }
@@ -272,6 +282,10 @@ function CancelarHandle() {
     this.formulario.remove();
     this.boton.disabled = false;
   };
+}
+
+function EditarHandleFormulario() {
+  this.handleEvent = function () {};
 }
 
 export { mostrarDatoEnId, mostrarGastoWeb, mostrarGastosAgrupadosWeb };
