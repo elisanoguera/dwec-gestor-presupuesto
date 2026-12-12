@@ -86,6 +86,8 @@ function mostrarGastoWeb(idElemento, gasto) {
   editarHandleFormulario.gasto = gasto;
   botonEditarFormulario.addEventListener('click', editarHandleFormulario);
 
+  divGasto.append(botonEditarFormulario);
+
   // Añadir el gasto completo al contenedor
   contenedor.append(divGasto);
 }
@@ -285,7 +287,39 @@ function CancelarHandle() {
 }
 
 function EditarHandleFormulario() {
-  this.handleEvent = function () {};
+  this.handleEvent = function (event) {
+    let plantillaFormulario = document
+      .getElementById('formulario-template')
+      .content.cloneNode(true);
+
+    let formulario = plantillaFormulario.querySelector('form');
+
+    // Rellenar los campos
+    formulario.elements.descripcion.value = this.gasto.descripcion;
+    formulario.elements.valor.value = this.gasto.valor;
+    formulario.elements.fecha.value = new Date(this.gasto.fecha)
+      .toISOString()
+      .substring(0, 10);
+    formulario.elements.etiquetas.value = this.gasto.etiquetas.join(',');
+
+    // Cancelar
+    let botonCancelar = formulario.querySelector('button.cancelar');
+
+    let cancelarHandle = new CancelarHandle();
+
+    cancelarHandle.formulario = formulario;
+    cancelarHandle.boton = event.currentTarget;
+
+    botonCancelar.addEventListener('click', cancelarHandle);
+
+    // Desactivar boton
+    event.currentTarget.disabled = true;
+
+    // Mostrar formulario
+    let contenedor = event.currentTarget.parentElement;
+
+    contenedor.append(plantillaFormulario);
+  };
 }
 
 export { mostrarDatoEnId, mostrarGastoWeb, mostrarGastosAgrupadosWeb };
