@@ -62,4 +62,6 @@ las prácticas:
 -   [Interacción con HTML](./enunciados/interaccionHTML.md)
 -   [Eventos en JavaScript](./enunciados/eventos.md)
 -   [Formularios en JavaScript](./enunciados/formularios.md)
+-   [Expresiones regulares](./enunciados/regexp.md)
+-   [Almacenamiento en el navegador](./enunciados/almacenamiento.md)
 
