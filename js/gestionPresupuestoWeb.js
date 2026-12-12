@@ -108,4 +108,23 @@ let botonActualizarPresupuesto = document.getElementById(
 
 botonActualizarPresupuesto.addEventListener('click', actualizarPresupuestoWeb);
 
+function nuevoGastoWeb() {
+  let descripcion = prompt('Introduce la descripcion');
+  let valor = parseFloat(prompt('Introduce el valor'));
+  let fecha = prompt('Introduce la fecha (yyyy-mm-dd)');
+  let etiquetas = prompt('Introduce las etiquetas separadas por comas').split(
+    ',',
+  );
+
+  let gasto = new gestion.CrearGasto(descripcion, valor, fecha, ...etiquetas);
+
+  gestion.anyadirGasto(gasto);
+
+  repintar();
+}
+
+let botonAnyadirGasto = document.getElementById('anyadirgasto');
+
+botonAnyadirGasto.addEventListener('click', nuevoGastoWeb);
+
 export { mostrarDatoEnId, mostrarGastoWeb, mostrarGastosAgrupadosWeb };
