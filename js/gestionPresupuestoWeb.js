@@ -167,6 +167,26 @@ let botonAnyadirGasto = document.getElementById('anyadirgasto');
 
 botonAnyadirGasto.addEventListener('click', nuevoGastoWeb);
 
+function nuevoGastoWebFormulario(event) {
+  let plantillaFormulario = document
+    .getElementById('formulario-template')
+    .content.cloneNode(true);
+
+  let formulario = plantillaFormulario.querySelector('form');
+
+  event.currentTarget.disabled = true;
+
+  let contenedor = document.getElementById('controlesprincipales');
+
+  contenedor.append(plantillaFormulario);
+}
+
+let botonAnyadirGastoFormulario = document.getElementById(
+  'anyadirgasto-formulario',
+);
+
+botonAnyadirGastoFormulario.addEventListener('click', nuevoGastoWebFormulario);
+
 function EditarHandle() {
   this.handleEvent = function () {
     let descripcion = prompt(
