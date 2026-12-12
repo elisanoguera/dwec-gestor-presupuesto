@@ -173,6 +173,7 @@ function nuevoGastoWebFormulario(event) {
     .content.cloneNode(true);
 
   let formulario = plantillaFormulario.querySelector('form');
+  formulario.addEventListener('submit', enviarNuevoGastoFormulario);
 
   event.currentTarget.disabled = true;
 
@@ -186,6 +187,23 @@ let botonAnyadirGastoFormulario = document.getElementById(
 );
 
 botonAnyadirGastoFormulario.addEventListener('click', nuevoGastoWebFormulario);
+
+function enviarNuevoGastoFormulario(event) {
+  event.preventDefault();
+  let formulario = event.currentTarget;
+
+  let descripcion = formulario.elements.descripcion.value;
+  let valor = parseFloat(formulario.elements.valor.value);
+  let fecha = formulario.elements.fecha.value;
+  let etiquetas = formulario.elements.etiquetas.value.split(',');
+
+  gestion.anyadirGasto(gasto);
+  formulario.remove();
+
+  repintar();
+
+  document.getElementById('anyadirgasto-formulario').disabled = false;
+}
 
 function EditarHandle() {
   this.handleEvent = function () {
