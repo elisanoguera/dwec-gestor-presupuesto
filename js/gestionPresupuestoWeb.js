@@ -302,6 +302,13 @@ function EditarHandleFormulario() {
       .substring(0, 10);
     formulario.elements.etiquetas.value = this.gasto.etiquetas.join(',');
 
+    // Enviar
+    let enviarHandle = new EnviarEditarHandleFormulario();
+
+    enviarHandle.gasto = this.gasto;
+
+    formulario.addEventListener('submit', enviarHandle);
+
     // Cancelar
     let botonCancelar = formulario.querySelector('button.cancelar');
 
@@ -319,6 +326,26 @@ function EditarHandleFormulario() {
     let contenedor = event.currentTarget.parentElement;
 
     contenedor.append(plantillaFormulario);
+  };
+}
+
+function EnviarEditarHandleFormulario() {
+  this.handleEvent = function (event) {
+    event.preventDefault();
+
+    let formulario = event.currentTarget;
+
+    let descripcion = formulario.elements.descripcion.value;
+    let valor = parseFloat(formulario.elements.valor.value);
+    let fecha = formulario.elements.fecha.value;
+    let etiquetas = formulario.elements.etiquetas.value.split(',');
+
+    this.gasto.actualizarDescripcion(descripcion);
+    this.gasto.actualizarValor(valor);
+    this.gasto.actualizarFecha(fecha);
+    this.gasto.anyadirEtiquetas(...etiquetas);
+
+    repintar();
   };
 }
 
