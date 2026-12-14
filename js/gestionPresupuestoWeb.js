@@ -9,10 +9,7 @@ function etiquetasDesdeTexto(texto) {
 }
 
 function nuevoGastoWebFormulario() {
-    const plantilla = document
-        .getElementById("formulario-template")
-        .content
-        .cloneNode(true);
+    const plantilla = document.getElementById("formulario-template").content.cloneNode(true);
 
     const formulario = plantilla.querySelector("form");
     const botonActivador = document.getElementById("anyadirgasto-formulario");
@@ -41,6 +38,13 @@ function nuevoGastoWebFormulario() {
     });
 
     botonActivador.setAttribute("disabled", "");
+    const cancelarHandle = new CancelarHandleFormulario();
+cancelarHandle.formulario = formulario;
+cancelarHandle.botonActivador = botonActivador;
+
+formulario
+    .querySelector(".cancelar")
+    .addEventListener("click", cancelarHandle);
 
     document
         .getElementById("controlesprincipales")
@@ -49,6 +53,80 @@ function nuevoGastoWebFormulario() {
 document
     .getElementById("anyadirgasto-formulario")
     .addEventListener("click", nuevoGastoWebFormulario);
+
+
+
+function CancelarHandleFormulario() {}
+
+CancelarHandleFormulario.prototype.handleEvent = function () {
+    this.formulario.remove();
+    this.botonActivador.removeAttribute("disabled");
+};
+
+function GuardarEdicionHandleFormulario() {}
+
+GuardarEdicionHandleFormulario.prototype.handleEvent = function (evento) {
+    evento.preventDefault();
+
+    const formulario = evento.currentTarget;
+    const gasto = this.gasto;
+
+    const descripcion = formulario.querySelector("#descripcion").value;
+    const valor = Number(formulario.querySelector("#valor").value);
+    const fecha = formulario.querySelector("#fecha").value;
+    const etiquetas = etiquetasDesdeTexto(
+        formulario.querySelector("#etiquetas").value
+    );
+
+    gasto.actualizarDescripcion(descripcion);
+    gasto.actualizarValor(valor);
+    gasto.actualizarFecha(fecha);
+
+    gasto.borrarEtiquetas(...gasto.etiquetas);
+    gasto.anyadirEtiquetas(...etiquetas);
+
+    repintar();
+};
+
+function EditarHandleFormulario() {}
+
+EditarHandleFormulario.prototype.handleEvent = function (evento) {
+    const gasto = this.gasto;
+    const botonActivador = evento.currentTarget;
+
+    const plantilla = document
+        .getElementById("formulario-template")
+        .content
+        .cloneNode(true);
+
+    const formulario = plantilla.querySelector("form");
+
+    formulario.querySelector("#descripcion").value = gasto.descripcion;
+    formulario.querySelector("#valor").value = gasto.valor;
+    formulario.querySelector("#fecha").value =
+        new Date(gasto.fecha).toISOString().slice(0, 10);
+    formulario.querySelector("#etiquetas").value =
+        gasto.etiquetas.join(", ");
+
+    const guardarHandle = new GuardarEdicionHandleFormulario();
+    guardarHandle.gasto = gasto;
+    formulario.addEventListener("submit", guardarHandle);
+
+    const cancelarHandle = new CancelarHandleFormulario();
+    cancelarHandle.formulario = formulario;
+    cancelarHandle.botonActivador = botonActivador;
+
+    formulario
+        .querySelector(".cancelar")
+        .addEventListener("click", cancelarHandle);
+
+    botonActivador.setAttribute("disabled", "disabled");
+
+    botonActivador.parentElement.appendChild(plantilla);
+};
+
+
+
 
 function repintar() {
     mostrarDatoEnId(
@@ -253,6 +331,21 @@ function mostrarGastoWeb(idElemento, gasto) {
     divPrincipal.appendChild(botonBorrar);
 
     elemento.appendChild(divPrincipal);
+
+    const botonEditarFormulario = document.createElement("button");
+botonEditarFormulario.type = "button";
+botonEditarFormulario.classList.add("gasto-editar-formulario");
+botonEditarFormulario.textContent = "Editar (formulario)";
+
+const editarFormularioHandle = new EditarHandleFormulario();
+editarFormularioHandle.gasto = gasto;
+
+botonEditarFormulario.addEventListener(
+    "click",
+    editarFormularioHandle
+);
+
+divPrincipal.appendChild(botonEditarFormulario);
 }
 
 function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo) {
